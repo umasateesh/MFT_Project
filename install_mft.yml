@@ -1,0 +1,25 @@
+---
+- name: Install SFTPGo on all servers
+  hosts: mft_servers
+  become: yes
+
+  tasks:
+    - name: Download SFTPGo package
+      get_url:
+        url: https://github.com/drakkan/sftpgo/releases/latest/download/sftpgo-linux-amd64.deb
+        dest: /tmp/sftpgo.deb
+
+    - name: Install package
+      apt:
+        deb: /tmp/sftpgo.deb
+      when: ansible_os_family == "Debian"
+
+    - name: Enable service
+      systemd:
+        name: sftpgo
+        enabled: yes
+
+    - name: Start service
+      systemd:
+        name: sftpgo
+        state: started
