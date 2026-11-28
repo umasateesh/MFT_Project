@@ -5,7 +5,7 @@
   tasks:
     - name: Download SFTPGo package
       get_url:
-        url: https://github.com/drakkan/sftpgo/releases/latest/download/sftpgo-linux-amd64.deb
+        url: https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_2.7.6-1_amd64.deb
         dest: /tmp/sftpgo.deb
 
     - name: Install package
