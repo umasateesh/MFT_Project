@@ -1,7 +1,6 @@
 ---
 - name: Install SFTPGo on all servers
   hosts: mft_servers
-  become: yes
 
   tasks:
     - name: Download SFTPGo package
